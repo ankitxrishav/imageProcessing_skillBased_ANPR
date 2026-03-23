@@ -1,0 +1,10 @@
+opencv-python
+numpy
+pytesseract
+matplotlib
+imutils
+streamlit
+# tensorflow
+# scikit-learn
+ultralytics
+easyocr

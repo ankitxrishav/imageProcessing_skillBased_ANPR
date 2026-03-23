@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Ignore large video files and datasets
+*.mp4
+*.avi
+*.jpg
+*.png
+*.jpeg
+
+# If you output temp data to the data folder, ignore it
+data/
+!data/.gitkeep
+
+# Ignore big model weights (so it doesn't fail GitHub's 100MB limit)
+models/**/*.pt
+models/**/*.csv
+models/**/*.png
+models/**/*.jpg
+models/yolo_plate_detector/
