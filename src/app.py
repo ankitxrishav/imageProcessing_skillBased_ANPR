@@ -107,7 +107,9 @@ elif app_mode == "Real-Time Video Feed":
             tracked_plates = {}
             # Count frequency of valid plates
             unique_plates = collections.Counter()
-            PLATE_REGEX = re.compile(r'^[A-Z]{2}[0-9]{1,2}[A-Z]{1,2}[0-9]{4}$')
+            
+            # Universal plate filter: 5 to 12 alphanumeric characters, no spaces/special chars
+            PLATE_REGEX = re.compile(r'^[A-Z0-9]{5,12}$')
             
             while cap.isOpened():
                 ret, frame = cap.read()
@@ -158,7 +160,7 @@ elif app_mode == "Real-Time Video Feed":
             
             st.markdown("---")
             st.markdown("## 📋 Verified License Plates")
-            st.caption("Filtered to show only valid formats (e.g. MH12AB1234) to eliminate OCR noise.")
+            st.caption("Filtered to show valid alphanumeric formats (5-12 chars) to eliminate UI & OCR noise.")
             
             if not unique_plates:
                 st.info("No appropriately formatted plates were recognized in this video.")

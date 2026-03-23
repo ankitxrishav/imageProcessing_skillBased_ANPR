@@ -35,8 +35,8 @@ def run_anpr(image_input):
         # OCR directly on the YOLO crop (EasyOCR handles its own internal binarization)
         text = predict_characters(p['crop'])
         
-        # Format validation
-        is_valid = bool(re.match(r'^[A-Z]{2}[0-9]{1,2}[A-Z]{1,2}[0-9]{4}$', text))
+        # Format validation (Generic Alphanumeric 5-12 length)
+        is_valid = bool(re.match(r'^[A-Z0-9]{5,12}$', text))
         
         results.append({
             'box': p['box'],
